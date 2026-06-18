@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff9c" />
+      <stop offset="100%" stop-color="#00d8ff" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" ry="96" fill="#08090e" />
+  <circle cx="256" cy="256" r="188" fill="none" stroke="url(#grad)" stroke-width="24" filter="url(#glow)" />
+  <path d="M176 184 L240 184 L240 328 L176 328 Z" fill="#fff" />
+  <path d="M272 184 L336 184 L336 232 L304 232 C304 232 304 240 304 248 C304 268 318 280 342 280 C366 280 376 268 376 246 C376 238 376 232 376 232 L336 232 L336 280 C320 280 308 272 308 252 C308 238 272 232 272 232 Z" fill="#fff" />
+  <circle cx="256" cy="256" r="140" fill="none" stroke="#10121a" stroke-width="14" />
+  <path d="M192 205 L255 205 L255 306 L192 306 Z" fill="#00ff9c" opacity="0.22" />
+  <path d="M304 205 L352 205 L352 232 L304 232 Z" fill="#00d8ff" opacity="0.22" />
+</svg>

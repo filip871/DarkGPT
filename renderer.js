@@ -58,12 +58,43 @@ async function loadPluginsList() {
       const item = document.createElement('div');
       item.className = 'plugin-item';
       item.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="plugin-item-header">
           <span>${name}</span>
-          <button class="plugin-delete-btn" data-name="${name}">Usuń</button>
+          <div>
+            <button class="plugin-run-btn" data-name="${name}">Uruchom</button>
+            <button class="plugin-delete-btn" data-name="${name}">Usuń</button>
+          </div>
         </div>
+        <textarea class="plugin-input" data-name="${name}" placeholder="Dane wejściowe dla wtyczki..."></textarea>
+        <div class="plugin-result" id="pluginResult-${name.replace(/[^a-zA-Z0-9_-]/g, '_')}">Wprowadź dane i kliknij Uruchom.</div>
       `;
       pluginsList.appendChild(item);
+    });
+    
+    // Add execute handlers
+    document.querySelectorAll('.plugin-run-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const name = btn.dataset.name;
+        const parent = btn.closest('.plugin-item');
+        const input = parent.querySelector('.plugin-input').value;
+        const resultArea = parent.querySelector('.plugin-result');
+
+        resultArea.textContent = 'Uruchamianie wtyczki...';
+        btn.disabled = true;
+
+        try {
+          const response = await window.darkGPT.executePlugin(name, input);
+          if (response.success) {
+            resultArea.textContent = response.result ?? 'Brak wyniku.';
+          } else {
+            resultArea.textContent = `Błąd: ${response.error}`;
+          }
+        } catch (err) {
+          resultArea.textContent = `Błąd: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
     });
     
     // Add delete handlers

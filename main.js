@@ -45,6 +45,7 @@ function createWindow() {
     minWidth: 980,
     minHeight: 680,
     backgroundColor: '#090b10',
+    icon: path.join(__dirname, 'assets', 'app-icon.svg'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

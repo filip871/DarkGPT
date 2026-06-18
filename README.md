@@ -16,6 +16,8 @@
 
 DarkGPT to lekka aplikacja desktopowa dla Windows z interfejsem przypominającym Cursor i integracją z lokalnym Ollama.
 
+Nowa ikona projektu znajduje się w `assets/app-icon.svg`. Dodaj aktualny skrót z tej wersji, jeśli na pulpicie masz starszą ikonę.
+
 **Dlaczego DarkGPT?**
 - ✅ Całkowita prywatność - wszystko działa lokalnie
 - ✅ Brak limitów zapytań
@@ -54,14 +56,15 @@ Gotowa aplikacja pojawi się w `dist/DarkGPT-win32-x64`
 
 ## 🔌 System Wtyczek
 
-DarkGPT obsługuje zainstalowywanie i uruchamianie wtyczek!
+DarkGPT obsługuje zainstalowywanie, uruchamianie i zarządzanie wtyczkami.
 
 ### Instalacja wtyczki
 
 1. Przejdź do [CzatGPT Plugin Store](./website/index.html)
 2. Skopiuj kod wtyczki
 3. W DarkGPT → Sekcja **Wtyczki**
-4. Wklej kod i dodaj wtyczkę
+4. Wklej kod, wpisz nazwę i kliknij **Dodaj wtyczkę**
+5. Wpisz dane wejściowe i kliknij **Uruchom**
 
 ### Tworzenie wtyczki
 
@@ -76,6 +79,12 @@ async function execute(input) {
   return `Result: ${input}`;
 }
 ```
+
+### Jak działa plugin
+
+- Każda wtyczka musi eksportować funkcję `execute(input)`
+- Wtyczka jest zapisywana lokalnie w folderze `DarkGPT/plugins`
+- Po dodaniu wtyczki możesz ją uruchamiać bezpośrednio z aplikacji
 
 ## 📖 Dokumentacja
 
