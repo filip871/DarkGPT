@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DarkGPT</title>
+    <link rel="stylesheet" href="renderer.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">DG</div>
+          <div>
+            <h1>DarkGPT</h1>
+            <p>Programistyczny asystent</p>
+          </div>
+        </div>
+
+        <div class="sidebar-panel">
+          <button class="sidebar-action">Nowy czat</button>
+          <button class="sidebar-action">Importuj kod</button>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-button active" data-tab="chat">Chat</button>
+          <button class="nav-button" data-tab="code">Code</button>
+          <button class="nav-button" data-tab="debug">Debug</button>
+          <button class="nav-button" data-tab="plugins">Wtyczki</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>Model</span>
+          <div class="model-picker">
+            <select id="modelSelect">
+              <option value="mistral-nemo:latest">mistral-nemo:latest</option>
+              <option value="llama3.1:8b-instruct-q4_K_M">llama3.1:8b-instruct-q4_K_M</option>
+              <option value="custom">Własny model...</option>
+            </select>
+            <input id="customModelInput" type="text" placeholder="np. inne:latest" />
+          </div>
+          <p>Wybierz model Ollama lub wpisz własny.</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <div class="main-header">
+          <div>
+            <h2>DarkGPT</h2>
+            <p>Rozwiązuj problemy z kodem szybciej dzięki lokalnemu wsparciu Ollama.</p>
+          </div>
+          <div class="status-pill">Lokalnie: Ollama</div>
+        </div>
+
+        <section class="chat-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">CHATS</span>
+              <h3>Ostatnia rozmowa</h3>
+            </div>
+          </div>
+
+          <div class="chat-window" id="chatWindow">
+            <div class="message assistant">
+              <div class="message-label">DarkGPT</div>
+              <div class="message-text">Cześć! Wprowadź problem lub pytanie związane z kodem, a pomogę Ci znaleźć rozwiązanie.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="composer">
+          <textarea id="promptInput" placeholder="Napisz zapytanie programistyczne..." rows="4"></textarea>
+          <div class="composer-actions">
+            <div class="hint">Shift+Enter = nowa linia. Enter = wyślij.</div>
+            <button id="sendButton">Wyślij</button>
+          </div>
+        </section>
+
+        <!-- PLUGINS SECTION -->
+        <section class="plugins-panel" id="pluginsPanel" style="display: none;">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">WTYCZKI</span>
+              <h3>Zarządzanie wtyczkami</h3>
+            </div>
+          </div>
+
+          <div class="plugins-list" id="pluginsList">
+            <p>Ładowanie wtyczek...</p>
+          </div>
+
+          <div class="plugin-form">
+            <h4>Dodaj nową wtyczkę</h4>
+            <input id="pluginNameInput" type="text" placeholder="Nazwa wtyczki (np. Code Generator)">
+            <textarea id="pluginCodeInput" placeholder="Wklej kod wtyczki z CzatGPT..." rows="6"></textarea>
+            <button id="addPluginButton">Dodaj wtyczkę</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

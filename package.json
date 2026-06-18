@@ -1,0 +1,24 @@
+{
+  "name": "darkgpt",
+  "productName": "DarkGPT",
+  "version": "1.0.0",
+  "description": "DarkGPT desktop app with Ollama integration for programming support.",
+  "main": "main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/DarkGPT.git"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "keywords": ["ai", "ollama", "electron", "desktop", "gpt"],
+  "scripts": {
+    "start": "electron .",
+    "package-win": "electron-packager . DarkGPT --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "dependencies": {
+    "electron": "^26.0.0"
+  },
+  "devDependencies": {
+    "electron-packager": "^17.1.0"
+  }
+}
