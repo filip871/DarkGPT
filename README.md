@@ -56,7 +56,7 @@ Gotowa aplikacja pojawi się w `dist/DarkGPT-win32-x64`
 
 ## 🔌 System Wtyczek
 
-DarkGPT obsługuje zainstalowywanie, uruchamianie i zarządzanie wtyczkami.
+DarkGPT obsługuje zainstalowywanie, uruchamianie i zarządzanie wtyczkami. Na tę chwilę dostępna jest tylko jedna wtyczka: **Code**.
 
 ### Instalacja wtyczki
 

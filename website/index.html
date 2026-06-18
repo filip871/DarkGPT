@@ -174,115 +174,28 @@
       </ol>
     </div>
 
-    <h2 style="margin-bottom: 20px; text-shadow: 0 0 5px #00FF00;">Dostępne wtyczki:</h2>
+    <h2 style="margin-bottom: 20px; text-shadow: 0 0 5px #00FF00;">Dostępna wtyczka:</h2>
     
     <div class="plugins-grid">
-      <!-- Code Generator Plugin -->
       <div class="plugin-card">
-        <h3>💻 Code Generator</h3>
-        <p>Generuje szablony kodu na podstawie opisu. Idealna do szybkiego prototypowania!</p>
+        <h3>💻 Code</h3>
+        <p>Na razie dostępna jest tylko wtyczka <strong>Code</strong>. Pozostałe wtyczki są w produkcji.</p>
         <div class="plugin-code">/**
- * Code Generator
+ * Code Plugin
+ * Działa jako pomocnik do programowania i tworzenia plików.
  */
 async function execute(input) {
-  return `Generated code template for: ${input}`;
+  return `// Wtyczka Code aktywna\n// Opis: ${input}\n\n// Wygenerowany kod:\nconsole.log('Code plugin working...');`;
 }</div>
         <button class="copy-btn" onclick="copyToClipboard(this)">Skopiuj kod</button>
-        <div class="status new">NEW</div>
+        <div class="status new">ACTIVE</div>
       </div>
+    </div>
 
-      <!-- Regex Tester -->
-      <div class="plugin-card">
-        <h3>🔍 Regex Tester</h3>
-        <p>Szybko testuj wyrażenia regularne i widz wyniki w DarkGPT!</p>
-        <div class="plugin-code">/**
- * Regex Tester Plugin
- */
-async function execute(input) {
-  const [pattern, text] = input.split('|');
-  if (!pattern || !text) return 'Format: pattern|text';
-  try {
-    const regex = new RegExp(pattern);
-    return regex.test(text.trim()) ? 'MATCH' : 'NO MATCH';
-  } catch(e) {
-    return `Error: ${e.message}`;
-  }
-}</div>
-        <button class="copy-btn" onclick="copyToClipboard(this)">Skopiuj kod</button>
-      </div>
-
-      <!-- JSON Formatter -->
-      <div class="plugin-card">
-        <h3>📝 JSON Formatter</h3>
-        <p>Formatuj i validate JSON z łatwością</p>
-        <div class="plugin-code">/**
- * JSON Formatter Plugin
- */
-async function execute(input) {
-  try {
-    const parsed = JSON.parse(input);
-    return JSON.stringify(parsed, null, 2);
-  } catch(e) {
-    return `JSON Error: ${e.message}`;
-  }
-}</div>
-        <button class="copy-btn" onclick="copyToClipboard(this)">Skopiuj kod</button>
-      </div>
-
-      <!-- Markdown to HTML -->
-      <div class="plugin-card">
-        <h3>🎨 Markdown to HTML</h3>
-        <p>Konwertuj Markdown na HTML (basic)</p>
-        <div class="plugin-code">/**
- * Markdown to HTML Plugin
- */
-async function execute(input) {
-  let html = input
-    .replace(/^### (.*)/gm, '<h3>$1</h3>')
-    .replace(/^## (.*)/gm, '<h2>$1</h2>')
-    .replace(/^# (.*)/gm, '<h1>$1</h1>')
-    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-    .replace(/\*(.*?)\*/g, '<i>$1</i>');
-  return html;
-}</div>
-        <button class="copy-btn" onclick="copyToClipboard(this)">Skopiuj kod</button>
-      </div>
-
-      <!-- Base64 Encoder/Decoder -->
-      <div class="plugin-card">
-        <h3>🔐 Base64 Tools</h3>
-        <p>Koduj/dekoduj Base64 tekst</p>
-        <div class="plugin-code">/**
- * Base64 Encoder/Decoder
- */
-async function execute(input) {
-  try {
-    if (input.startsWith('[DECODE]')) {
-      return Buffer.from(input.slice(8), 'base64').toString();
-    }
-    return Buffer.from(input).toString('base64');
-  } catch(e) {
-    return `Error: ${e.message}`;
-  }
-}</div>
-        <button class="copy-btn" onclick="copyToClipboard(this)">Skopiuj kod</button>
-      </div>
-
-      <!-- Timestamp Converter -->
-      <div class="plugin-card">
-        <h3>⏰ Timestamp Converter</h3>
-        <p>Konwertuj Unix timestamp na datę</p>
-        <div class="plugin-code">/**
- * Timestamp Converter
- */
-async function execute(input) {
-  const ts = parseInt(input);
-  if (isNaN(ts)) return 'Podaj timestamp';
-  const date = new Date(ts * 1000);
-  return date.toISOString();
-}</div>
-        <button class="copy-btn" onclick="copyToClipboard(this)">Skopiuj kod</button>
-      </div>
+    <div class="instructions" style="margin-top: 20px;">
+      <h2>🚧 Reszta w produkcji</h2>
+      <p>Wtyczka <strong>Code</strong> jest już dostępna i to ona obecnie najlepiej wspiera tworzenie kodu oraz testowanie projektów.</p>
+      <p>W kolejnych aktualizacjach pojawią się kolejne wtyczki, a obecna funkcjonalność będzie rozszerzana o automatyczne zapisywanie plików i testowanie kodu.</p>
     </div>
   </div>
 
